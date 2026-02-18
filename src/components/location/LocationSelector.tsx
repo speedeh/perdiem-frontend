@@ -5,6 +5,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, CheckCircle } from "lucide-react";
+import perdiemLogo from "../../assets/perdiem.svg";
 import type { LocationDTO } from "../../types/location.types";
 import { useLocations } from "../../hooks/useLocations";
 import { useLocation } from "../../context/LocationContext";
@@ -35,10 +36,8 @@ export function LocationSelector() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
-            per<span className="text-brand">diem</span>
-          </h1>
-          <p className="mt-2 text-gray-500 dark:text-gray-400 text-sm">
+          <img src={perdiemLogo} alt="Per Diem" className="h-10 mx-auto dark:invert" />
+          <p className="mt-4 text-gray-500 dark:text-gray-400 text-sm">
             Choose a location to see the menu
           </p>
         </motion.div>

@@ -5,6 +5,7 @@
  */
 
 import { Sun, Moon, Monitor, MapPin } from "lucide-react";
+import perdiemLogo from "../../assets/perdiem.svg";
 import { motion } from "framer-motion";
 import { useDarkMode } from "../../hooks/useDarkMode";
 import { useLocation } from "../../context/LocationContext";
@@ -20,11 +21,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 shadow-sm transition-colors duration-300">
       <div className="flex items-center justify-between px-4 h-14">
-        {/* Logo / App name */}
-        <div className="flex items-center gap-2">
-          <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
-            per<span className="text-brand">diem</span>
-          </span>
+        {/* Logo */}
+        <div className="flex items-center">
+          <img src={perdiemLogo} alt="Per Diem" className="h-6 dark:invert" />
         </div>
 
         {/* Selected location display */}
