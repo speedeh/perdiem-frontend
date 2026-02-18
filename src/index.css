@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based dark mode: applies dark: variants when <html> has .dark class */
+@variant dark (&:where(.dark, .dark *));
+
 /* Custom utilities */
 @utility scrollbar-hide {
   -ms-overflow-style: none;

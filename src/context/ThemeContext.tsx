@@ -10,7 +10,7 @@ import {
   useEffect,
   useState,
   useCallback,
-  ReactNode,
+  type ReactNode,
 } from "react";
 import { getStorage, setStorage, STORAGE_KEYS } from "../utils/storage";
 

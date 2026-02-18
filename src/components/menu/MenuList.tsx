@@ -97,7 +97,7 @@ export function MenuList({ locationId, selectedCategoryId, searchQuery = "" }: M
             <p className="px-4 pt-3 pb-1 text-xs text-gray-500 dark:text-gray-400">
               {filteredItems.length} result{filteredItems.length !== 1 ? "s" : ""} for &ldquo;{searchQuery}&rdquo;
             </p>
-            <div className="px-4 space-y-3 pb-8">
+            <div className="px-4 pb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {filteredItems.map((item, index) => (
                 <MenuItemCard key={item.id} item={item} index={index} />
               ))}
