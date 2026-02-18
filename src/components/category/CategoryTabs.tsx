@@ -1,6 +1,7 @@
 /**
  * Category navigation tabs.
  * Horizontal scrollable tabs with smooth active indicator animation.
+ * Always renders at least an "All" tab.
  */
 
 import { useEffect, useRef, type KeyboardEvent } from "react";
@@ -57,12 +58,13 @@ export function CategoryTabs({
     return <CategoryTabsSkeleton />;
   }
 
-  if (!categories || categories.length === 0) {
-    return null;
-  }
+  // Always include "All" tab; append any fetched categories
+  const allTabs = [
+    { id: null as string | null, name: "All" },
+    ...(categories ?? []).map((c) => ({ id: c.id, name: c.name })),
+  ];
 
-  const allCategories = [{ id: null, name: "All" }, ...categories];
-
+  // If only "All" exists, still render — user can see the navigation bar
   return (
     <div
       ref={tabListRef}
@@ -70,15 +72,15 @@ export function CategoryTabs({
       aria-label="Menu categories"
       className="flex gap-2 px-4 py-3 overflow-x-auto scrollbar-hide bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 sticky top-14 z-40 transition-colors duration-300"
     >
-      {allCategories.map((category, index) => {
-        const isSelected = category.id === selectedCategoryId;
+      {allTabs.map((tab, index) => {
+        const isSelected = tab.id === selectedCategoryId;
         return (
           <Tab
-            key={category.id ?? "all"}
-            id={`tab-${category.id ?? "all"}`}
-            label={category.name}
+            key={tab.id ?? "all"}
+            id={`tab-${tab.id ?? "all"}`}
+            label={tab.name}
             isSelected={isSelected}
-            onSelect={() => onCategorySelect(category.id)}
+            onSelect={() => onCategorySelect(tab.id)}
             onKeyDown={(e) => handleKeyDown(e, index)}
           />
         );
@@ -101,13 +103,14 @@ function Tab({ id, label, isSelected, onSelect, onKeyDown }: TabProps) {
       role="tab"
       id={id}
       aria-selected={isSelected}
-      aria-controls={`tabpanel-menu`}
+      aria-controls="tabpanel-menu"
       onClick={onSelect}
       onKeyDown={onKeyDown}
       tabIndex={isSelected ? 0 : -1}
       whileTap={{ scale: 0.96 }}
       className={cn(
-        "relative flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 dark:focus-visible:ring-offset-gray-900",
+        "relative shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 dark:focus-visible:ring-offset-gray-900",
         isSelected
           ? "text-white bg-brand"
           : "text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700"

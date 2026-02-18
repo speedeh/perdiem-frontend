@@ -9,9 +9,7 @@ import perdiemLogo from "../../assets/perdiem.svg";
 import type { LocationDTO } from "../../types/location.types";
 import { useLocations } from "../../hooks/useLocations";
 import { useLocation } from "../../context/LocationContext";
-import {
-  LocationSkeleton,
-} from "../feedback/LoadingSkeleton";
+import { LocationSkeleton } from "../feedback/LoadingSkeleton";
 import { ErrorState } from "../feedback/ErrorState";
 
 function formatAddress(location: LocationDTO): string {
@@ -30,22 +28,22 @@ export function LocationSelector() {
   return (
     <div className="flex flex-col min-h-screen bg-white dark:bg-gray-900">
       {/* Header */}
-      <div className="px-6 pt-12 pb-8 text-center">
+      <div className="px-6 pt-14 pb-8 text-center">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.35 }}
         >
-          <img src={perdiemLogo} alt="Per Diem" className="h-10 mx-auto dark:invert" />
-          <p className="mt-4 text-gray-500 dark:text-gray-400 text-sm">
-            Choose a location to see the menu
+          <img src={perdiemLogo} alt="Per Diem" className="h-9 mx-auto dark:invert" />
+          <p className="mt-3 text-sm text-gray-500 dark:text-gray-400">
+            Choose a location to view the menu
           </p>
         </motion.div>
       </div>
 
       {/* Location list */}
       <div
-        className="flex-1 px-4 pb-8 space-y-3"
+        className="flex-1 px-4 pb-10 max-w-lg mx-auto w-full space-y-3"
         role="listbox"
         aria-label="Select a restaurant location"
       >
@@ -102,15 +100,15 @@ function LocationCard({ location, isSelected, index, onSelect }: LocationCardPro
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: index * 0.07 }}
+      transition={{ duration: 0.25, delay: index * 0.06 }}
       role="option"
       aria-selected={isSelected}
     >
       <button
         onClick={onSelect}
-        className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${
+        className={`w-full text-left p-4 rounded-2xl border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${
           isSelected
             ? "border-brand bg-brand-light dark:bg-brand/10"
             : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-brand/50 dark:hover:border-brand/40 hover:bg-gray-50 dark:hover:bg-gray-750"
@@ -121,7 +119,7 @@ function LocationCard({ location, isSelected, index, onSelect }: LocationCardPro
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <MapPin
-                className={`h-4 w-4 flex-shrink-0 ${isSelected ? "text-brand" : "text-gray-400 dark:text-gray-500"}`}
+                className={`h-4 w-4 shrink-0 ${isSelected ? "text-brand" : "text-gray-400 dark:text-gray-500"}`}
                 aria-hidden="true"
               />
               <p className="font-semibold text-gray-900 dark:text-white truncate">
@@ -129,9 +127,7 @@ function LocationCard({ location, isSelected, index, onSelect }: LocationCardPro
               </p>
             </div>
             {address && (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400 pl-6">
-                {address}
-              </p>
+              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400 pl-6">{address}</p>
             )}
             {location.timezone && (
               <p className="mt-0.5 text-xs text-gray-400 dark:text-gray-500 pl-6">
@@ -140,10 +136,7 @@ function LocationCard({ location, isSelected, index, onSelect }: LocationCardPro
             )}
           </div>
           {isSelected && (
-            <CheckCircle
-              className="h-5 w-5 text-brand flex-shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
+            <CheckCircle className="h-5 w-5 text-brand shrink-0 mt-0.5" aria-hidden="true" />
           )}
         </div>
       </button>

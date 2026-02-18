@@ -21,7 +21,6 @@ export function SearchBar({
   const [value, setValue] = useState("");
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Debounce: wait 300ms after user stops typing
   useEffect(() => {
     if (debounceRef.current) clearTimeout(debounceRef.current);
     debounceRef.current = setTimeout(() => {
@@ -38,18 +37,16 @@ export function SearchBar({
   };
 
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Escape") {
-      handleClear();
-    }
+    if (e.key === "Escape") handleClear();
   };
 
   return (
     <div
       role="search"
       aria-label="Search menu items"
-      className={`px-4 py-2 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 transition-colors duration-300 ${className ?? ""}`}
+      className={`px-4 py-3 bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 transition-colors duration-300 ${className ?? ""}`}
     >
-      <div className="relative flex items-center">
+      <div className="relative flex items-center max-w-lg">
         <Search
           className="absolute left-3 h-4 w-4 text-gray-400 dark:text-gray-500 pointer-events-none"
           aria-hidden="true"
@@ -60,13 +57,11 @@ export function SearchBar({
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="w-full pl-9 pr-9 py-2 text-sm bg-gray-100 dark:bg-gray-800 rounded-lg border-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand transition-colors"
+          className="w-full pl-9 pr-9 py-2 text-sm bg-gray-100 dark:bg-gray-800 rounded-xl border-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand transition-colors"
           aria-label="Search menu items"
           autoComplete="off"
           spellCheck="false"
         />
-
-        {/* Clear button */}
         <AnimatePresence>
           {value && (
             <motion.button

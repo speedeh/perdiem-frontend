@@ -11,25 +11,25 @@ import { MenuItemVariations } from "./MenuItemVariations";
 
 interface MenuItemCardProps {
   item: MenuItemDTO;
-  /** Animation delay for staggered entrance */
+  /** Animation delay index for staggered entrance */
   index?: number;
 }
 
 export function MenuItemCard({ item, index = 0 }: MenuItemCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: index * 0.05, ease: "easeOut" }}
-      className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-sm hover:shadow-md transition-shadow duration-200"
+      transition={{ duration: 0.25, delay: Math.min(index * 0.04, 0.3), ease: "easeOut" }}
+      className="group bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-gray-100 dark:border-gray-700/60 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-200"
       aria-labelledby={`item-name-${item.id}`}
     >
       {/* Item image */}
-      <div className="aspect-[16/9] w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
+      <div className="aspect-3/2 w-full overflow-hidden bg-gray-100 dark:bg-gray-700">
         <MenuItemImage
           src={item.imageUrl}
           alt={item.name}
-          className="transition-transform duration-300 hover:scale-105"
+          className="group-hover:scale-105 transition-transform duration-300"
         />
       </div>
 
@@ -38,16 +38,18 @@ export function MenuItemCard({ item, index = 0 }: MenuItemCardProps) {
         {/* Name */}
         <h3
           id={`item-name-${item.id}`}
-          className="font-semibold text-gray-900 dark:text-white text-base leading-tight"
+          className="font-semibold text-gray-900 dark:text-white text-[15px] leading-snug"
         >
           {item.name}
         </h3>
 
         {/* Description */}
-        <MenuItemDescription
-          description={item.description}
-          descriptionHtml={item.descriptionHtml}
-        />
+        {item.description && (
+          <MenuItemDescription
+            description={item.description}
+            descriptionHtml={item.descriptionHtml}
+          />
+        )}
 
         {/* Price / Variations */}
         <div className="pt-1">

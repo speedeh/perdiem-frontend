@@ -94,10 +94,10 @@ export function MenuList({ locationId, selectedCategoryId, searchQuery = "" }: M
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <p className="px-4 pt-3 pb-1 text-xs text-gray-500 dark:text-gray-400">
+            <p className="px-4 pt-4 pb-2 text-xs font-medium text-gray-500 dark:text-gray-400">
               {filteredItems.length} result{filteredItems.length !== 1 ? "s" : ""} for &ldquo;{searchQuery}&rdquo;
             </p>
-            <div className="px-4 pb-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="px-4 pb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {filteredItems.map((item, index) => (
                 <MenuItemCard key={item.id} item={item} index={index} />
               ))}
