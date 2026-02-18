@@ -107,9 +107,9 @@ function Tab({ id, label, isSelected, onSelect, onKeyDown }: TabProps) {
       tabIndex={isSelected ? 0 : -1}
       whileTap={{ scale: 0.96 }}
       className={cn(
-        "relative flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-1 dark:focus-visible:ring-offset-gray-900",
+        "relative flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 dark:focus-visible:ring-offset-gray-900",
         isSelected
-          ? "text-white bg-rose-500"
+          ? "text-white bg-brand"
           : "text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700"
       )}
     >

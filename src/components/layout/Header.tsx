@@ -23,7 +23,7 @@ export function Header() {
         {/* Logo / App name */}
         <div className="flex items-center gap-2">
           <span className="text-xl font-bold text-gray-900 dark:text-white tracking-tight">
-            per<span className="text-rose-500">diem</span>
+            per<span className="text-brand">diem</span>
           </span>
         </div>
 
@@ -37,7 +37,7 @@ export function Header() {
             aria-label={`Change location: ${selectedLocation.name}`}
             title="Tap to change location"
           >
-            <MapPin className="h-3 w-3 flex-shrink-0 text-rose-500" aria-hidden="true" />
+            <MapPin className="h-3 w-3 flex-shrink-0 text-brand" aria-hidden="true" />
             <span className="truncate font-medium">{selectedLocation.name}</span>
           </motion.button>
         )}
@@ -46,7 +46,7 @@ export function Header() {
         <motion.button
           whileTap={{ scale: 0.9, rotate: 15 }}
           onClick={toggleTheme}
-          className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-1 dark:focus:ring-offset-gray-900"
+          className="p-2 rounded-lg text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-1 dark:focus:ring-offset-gray-900"
           aria-label={themeLabel}
           title={themeLabel}
         >

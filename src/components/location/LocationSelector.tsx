@@ -36,7 +36,7 @@ export function LocationSelector() {
           transition={{ duration: 0.4 }}
         >
           <h1 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight">
-            per<span className="text-rose-500">diem</span>
+            per<span className="text-brand">diem</span>
           </h1>
           <p className="mt-2 text-gray-500 dark:text-gray-400 text-sm">
             Choose a location to see the menu
@@ -111,10 +111,10 @@ function LocationCard({ location, isSelected, index, onSelect }: LocationCardPro
     >
       <button
         onClick={onSelect}
-        className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${
+        className={`w-full text-left p-4 rounded-xl border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2 dark:focus:ring-offset-gray-900 ${
           isSelected
-            ? "border-rose-500 bg-rose-50 dark:bg-rose-950/30"
-            : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-rose-300 dark:hover:border-rose-700 hover:bg-gray-50 dark:hover:bg-gray-750"
+            ? "border-brand bg-brand-light dark:bg-brand/10"
+            : "border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 hover:border-brand/50 dark:hover:border-brand/40 hover:bg-gray-50 dark:hover:bg-gray-750"
         }`}
         aria-pressed={isSelected}
       >
@@ -122,7 +122,7 @@ function LocationCard({ location, isSelected, index, onSelect }: LocationCardPro
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <MapPin
-                className={`h-4 w-4 flex-shrink-0 ${isSelected ? "text-rose-500" : "text-gray-400 dark:text-gray-500"}`}
+                className={`h-4 w-4 flex-shrink-0 ${isSelected ? "text-brand" : "text-gray-400 dark:text-gray-500"}`}
                 aria-hidden="true"
               />
               <p className="font-semibold text-gray-900 dark:text-white truncate">
@@ -142,7 +142,7 @@ function LocationCard({ location, isSelected, index, onSelect }: LocationCardPro
           </div>
           {isSelected && (
             <CheckCircle
-              className="h-5 w-5 text-rose-500 flex-shrink-0 mt-0.5"
+              className="h-5 w-5 text-brand flex-shrink-0 mt-0.5"
               aria-hidden="true"
             />
           )}

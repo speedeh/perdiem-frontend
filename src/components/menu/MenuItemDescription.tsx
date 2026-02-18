@@ -48,7 +48,7 @@ export function MenuItemDescription({ description, descriptionHtml }: MenuItemDe
       {needsTruncation && (
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="mt-1 text-xs font-medium text-rose-500 hover:text-rose-600 dark:text-rose-400 dark:hover:text-rose-300 focus:outline-none focus-visible:underline"
+          className="mt-1 text-xs font-medium text-brand hover:text-brand-dark dark:text-brand dark:hover:text-brand focus:outline-none focus-visible:underline"
           aria-expanded={isExpanded}
         >
           {isExpanded ? "Show less" : "Show more"}

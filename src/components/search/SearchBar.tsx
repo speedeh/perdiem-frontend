@@ -60,7 +60,7 @@ export function SearchBar({
           onChange={(e) => setValue(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="w-full pl-9 pr-9 py-2 text-sm bg-gray-100 dark:bg-gray-800 rounded-lg border-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-rose-500 transition-colors"
+          className="w-full pl-9 pr-9 py-2 text-sm bg-gray-100 dark:bg-gray-800 rounded-lg border-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brand transition-colors"
           aria-label="Search menu items"
           autoComplete="off"
           spellCheck="false"
@@ -75,7 +75,7 @@ export function SearchBar({
               exit={{ opacity: 0, scale: 0.8 }}
               transition={{ duration: 0.1 }}
               onClick={handleClear}
-              className="absolute right-3 p-0.5 rounded-full text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+              className="absolute right-3 p-0.5 rounded-full text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               aria-label="Clear search"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
