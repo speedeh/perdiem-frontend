@@ -6,7 +6,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MenuItemCard } from "../../../components/menu/MenuItemCard";
-import { MenuItemDTO } from "../../../types/catalog.types";
+import type { MenuItemDTO } from "../../../types/catalog.types";
 
 const baseItem: MenuItemDTO = {
   id: "ITEM_1",

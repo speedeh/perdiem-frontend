@@ -4,7 +4,7 @@
  */
 
 import { motion } from "framer-motion";
-import { MenuItemDTO } from "../../types/catalog.types";
+import type { MenuItemDTO } from "../../types/catalog.types";
 import { MenuItemImage } from "./MenuItemImage";
 import { MenuItemDescription } from "./MenuItemDescription";
 import { MenuItemVariations } from "./MenuItemVariations";

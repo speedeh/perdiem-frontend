@@ -4,7 +4,7 @@
  */
 
 import { motion } from "framer-motion";
-import { MenuGroupDTO } from "../../types/catalog.types";
+import type { MenuGroupDTO } from "../../types/catalog.types";
 import { MenuItemCard } from "./MenuItemCard";
 
 interface MenuGroupProps {

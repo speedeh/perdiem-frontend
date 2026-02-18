@@ -1,5 +1,5 @@
 import { apiFetch } from "./client";
-import { LocationDTO, LocationsResponse } from "../types/location.types";
+import type { LocationDTO, LocationsResponse } from "../types/location.types";
 
 /** Fetches all active locations from the backend */
 export async function fetchLocations(): Promise<LocationDTO[]> {

@@ -3,7 +3,7 @@
  * Converts Square Money amounts (in cents) to human-readable currency strings.
  */
 
-import { MoneyDTO } from "../types/catalog.types";
+import type { MoneyDTO } from "../types/catalog.types";
 
 /**
  * Formats a money amount in cents to a currency string.

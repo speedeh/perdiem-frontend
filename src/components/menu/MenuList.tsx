@@ -13,7 +13,7 @@ import { MenuItemCard } from "./MenuItemCard";
 import { MenuListSkeleton } from "../feedback/LoadingSkeleton";
 import { ErrorState } from "../feedback/ErrorState";
 import { EmptyState } from "../feedback/EmptyState";
-import { MenuItemDTO, MenuGroupDTO } from "../../types/catalog.types";
+import type { MenuItemDTO, MenuGroupDTO } from "../../types/catalog.types";
 
 interface MenuListProps {
   locationId: string | null;

@@ -4,7 +4,7 @@
  * Looks great on both mobile (375px) and larger screens.
  */
 
-import { ReactNode } from "react";
+import { type ReactNode } from "react";
 
 interface MobileContainerProps {
   children: ReactNode;

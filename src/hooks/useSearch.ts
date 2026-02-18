@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { MenuItemDTO } from "../types/catalog.types";
+import type { MenuItemDTO } from "../types/catalog.types";
 
 /**
  * Client-side search hook.

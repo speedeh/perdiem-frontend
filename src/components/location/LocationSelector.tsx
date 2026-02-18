@@ -5,7 +5,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, CheckCircle } from "lucide-react";
-import { LocationDTO } from "../../types/location.types";
+import type { LocationDTO } from "../../types/location.types";
 import { useLocations } from "../../hooks/useLocations";
 import { useLocation } from "../../context/LocationContext";
 import {

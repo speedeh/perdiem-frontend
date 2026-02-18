@@ -1,5 +1,5 @@
 import { apiFetch } from "./client";
-import { CategoryDTO, CategoriesResponse } from "../types/category.types";
+import type { CategoryDTO, CategoriesResponse } from "../types/category.types";
 
 /** Fetches categories available at a specific location */
 export async function fetchCategories(locationId: string): Promise<CategoryDTO[]> {

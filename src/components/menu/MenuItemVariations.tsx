@@ -6,7 +6,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MenuItemVariationDTO } from "../../types/catalog.types";
+import type { MenuItemVariationDTO } from "../../types/catalog.types";
 import { formatMoney } from "../../utils/price";
 
 interface MenuItemVariationsProps {

@@ -9,9 +9,9 @@ import {
   useState,
   useCallback,
   useEffect,
-  ReactNode,
+  type ReactNode,
 } from "react";
-import { LocationDTO } from "../types/location.types";
+import type { LocationDTO } from "../types/location.types";
 import { getStorage, setStorage, removeStorage, STORAGE_KEYS } from "../utils/storage";
 
 interface LocationContextValue {

@@ -1,5 +1,5 @@
 import { apiFetch } from "./client";
-import { CatalogResponse } from "../types/catalog.types";
+import type { CatalogResponse } from "../types/catalog.types";
 
 /** Fetches menu items for a location, optionally filtered by category */
 export async function fetchCatalog(
